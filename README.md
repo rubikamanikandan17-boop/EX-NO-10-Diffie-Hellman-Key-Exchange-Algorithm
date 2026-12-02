@@ -20,11 +20,64 @@ To Implement Diffie Hellman Key Exchange Algorithm
 
 ## Program:
 
+#include <stdio.h>
 
+int power(int base, int exp, int mod)
+{
+    int result = 1;
+
+    for (int i = 0; i < exp; i++)
+    {
+        result = (result * base) % mod;
+    }
+
+    return result;
+}
+
+int main()
+{
+    int p, g, a, b, x, y, ka, kb;
+
+    printf("********** Diffie-Hellman Key Exchange Algorithm **********\n");
+
+    printf("\nEnter a prime number P: ");
+    scanf("%d", &p);
+    printf("The value of P: %d\n", p);
+
+    printf("Enter a primitive root G for P: ");
+    scanf("%d", &g);
+    printf("The value of G: %d\n", g);
+
+    printf("\nEnter the private key for Alice (a): ");
+    scanf("%d", &a);
+
+    x = power(g, a, p);
+    printf("The public key for Alice (x = G^a mod P): %d\n", x);
+
+    printf("Enter the private key for Bob (b): ");
+    scanf("%d", &b);
+
+    y = power(g, b, p);
+    printf("The public key for Bob (y = G^b mod P): %d\n", y);
+
+    ka = power(y, a, p);
+    kb = power(x, b, p);
+
+    printf("\nShared secret key for Alice (ka = y^a mod P): %d\n", ka);
+    printf("Shared secret key for Bob (kb = x^b mod P): %d\n", kb);
+
+    if (ka == kb)
+        printf("\nDiffie-Hellman Key Exchange successful. Both parties share the same key.\n");
+    else
+        printf("\nKey Exchange Failed.\n");
+
+    return 0;
+}
 
 ## Output:
 
 
+<img width="1917" height="788" alt="image" src="https://github.com/user-attachments/assets/f74e35b3-d4bf-4542-b9b0-11ff874d2694" />
 
 ## Result:
   The program is executed successfully
